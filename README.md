@@ -11,7 +11,7 @@ This repository distributes the **agent skill** and the **prebuilt binaries**.
 **Claude Code** (plugin):
 
 ```
-/plugin marketplace add NebuSec/nebu-skill
+/plugin marketplace add NebuSec/nebu-plugin
 /plugin install nebu-cli@nebusec
 ```
 
