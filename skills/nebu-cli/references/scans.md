@@ -19,8 +19,8 @@ This is the final amount charged for this scan. It will not change after launch.
 scan created: scan_exampleScan0001
 ```
 
-- `depth:` is the depth priced: deep for a full or Project scan, quick for a pull request or diff; `--depth quick|standard|deep` chooses another, and depth changes the price.
-  Without `--depth`, a full scan uses standard when the repository's plan does not include deep, and a Project scan lowers deep only for a trial account, each saying so here; otherwise the server's price or refusal answers.
+- `depth:` is the depth priced: deep for a full scan, quick for a pull request or diff; `--depth quick|standard|deep` chooses another, and depth changes the price.
+  Without `--depth`, a full scan uses standard when the repository's plan does not include deep, saying so here; otherwise the server's price or refusal answers.
 - `commit:` is the code the repository last fetched; `--ref <branch-or-tag>` scans its latest commit, `--commit <sha>` one commit (full 40-character SHA).
 - `quoted price:` is what is charged; some accounts see `scope: <n> files` instead of an estimated price.
 - The scan audits the platform's default selection of files; keep that unless the user asks otherwise.
@@ -47,7 +47,6 @@ A finished scan's findings: [findings.md](findings.md).
 Each takes `--depth`, `--max-cost` and the patch settings; `scans estimate` takes `--pr` and `--base`/`--head` too.
 
 ```
-nebu scans run --project-scan <project> --max-cost <approved_usd>   # the project's ready repositories together; no estimate, so read the quote
 nebu scans run --repo <repo> --pr 128 --max-cost <approved_usd>     # one pull request (nebu repos prs <repo> lists them)
 nebu scans run --repo <repo> --base main --head feature/login --max-cost <approved_usd>   # a diff
 ```

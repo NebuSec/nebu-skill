@@ -2,7 +2,7 @@
 name: nebu-cli
 description: Use the NebuSec Platform from the command line in place of its web app.
   Use when asked to add a repository to NebuSec Platform, estimate or run a security
-  scan (full, project, pull request or diff), follow a scan, list, pick and mark code
+  scan (full, pull request or diff), follow a scan, list, pick and mark code
   or cloud findings, generate patches and fix pull requests, or set up pull request
   triggers. Agent-friendly text output and a JSON mode.
 ---
@@ -32,7 +32,7 @@ A command's other options are in its `--help` (`nebu scans run --help`): read th
 |---|---|
 | Install, sign in, permission levels, API keys | [setup.md](references/setup.md) |
 | Add a repository (GitHub, GitLab, Git URL, local upload) | [repositories.md](references/repositories.md) |
-| Estimate, run, follow and control a scan (full, project, pull request, diff) | [scans.md](references/scans.md) |
+| Estimate, run, follow and control a scan (full, pull request, diff) | [scans.md](references/scans.md) |
 | Read, pick and mark code findings | [findings.md](references/findings.md) |
 | Generate patches and open fix pull requests | [patches.md](references/patches.md) |
 | Pull request triggers | [triggers.md](references/triggers.md) |
