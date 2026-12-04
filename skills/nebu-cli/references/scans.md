@@ -21,7 +21,7 @@ scan created: scan_exampleScan0001
 
 - `depth:` is the depth priced: deep for a full scan, quick for a pull request or diff; `--depth quick|standard|deep` chooses another, and depth changes the price.
   Without `--depth`, a full scan uses standard when the repository's plan does not include deep, saying so here; otherwise the server's price or refusal answers.
-- `commit:` is the code the repository last fetched; `--ref <branch-or-tag>` scans its latest commit, `--commit <sha>` one commit (full 40-character SHA).
+- `commit:` is the code the repository last fetched; `--ref <branch|tag|sha>` scans another commit (a branch's or tag's latest, or a full 40-character SHA).
 - `quoted price:` is what is charged; some accounts see `scope: <n> files` instead of an estimated price.
 - The scan audits the platform's default selection of files; keep that unless the user asks otherwise.
 - A quote that cannot launch now prints why and, if there is one, a `Next:` line, exit 1: relay it.
@@ -44,14 +44,19 @@ A finished scan's findings: [findings.md](findings.md).
 
 ## Other forms
 
-Each takes `--depth`, `--max-cost` and the patch settings; `scans estimate` takes `--pr` and `--base`/`--head` too.
+Each takes `--depth`, `--max-cost` and `--patches`; `scans estimate` takes `--ref`, `--pr` and `--diff` too.
 
 ```
+nebu scans run --repo <repo> --ref release/2.0 --max-cost <approved_usd>   # a whole scan of one branch's latest commit
 nebu scans run --repo <repo> --pr 128 --max-cost <approved_usd>     # one pull request (nebu repos prs <repo> lists them)
-nebu scans run --repo <repo> --base main --head feature/login --max-cost <approved_usd>   # a diff
+nebu scans run --repo <repo> --diff main...feature/login --max-cost <approved_usd>   # only what the branch added since it left main
+nebu scans run --repo <repo> --diff v1.2.0..v1.3.0 --max-cost <approved_usd>       # everything that differs between the two
 ```
 
-Patches during the scan: `--generate-patch --patch-min-severity <all|critical|high|medium|low>` (always both) patches findings from that severity up, `--no-generate-patch` none; without either the repository's setting applies.
+`--diff` reads the range as git does: three dots for what the head added since it left the base (compare a feature branch with the branch it will merge into this way, as a pull request is read), two for everything that differs; each end is a branch, a tag or a full commit SHA.
+The server reads commits from the repository's remote, so a commit not pushed yet cannot be scanned this way.
+
+Patches during the scan: `--patches <off|all|critical|high|medium|low>` patches findings from that severity up, or none; without it the repository's setting applies.
 
 ## Control a scan
 

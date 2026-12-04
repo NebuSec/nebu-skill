@@ -1,6 +1,7 @@
 # Get ready: install and sign in
 
-Install when `command -v nebu` fails (Linux and macOS, x64 and arm64):
+The `nebu-plugin` package bundles the executable at `<skill-directory>/scripts/nebu`; use it instead of installing another copy.
+For the standalone skill, install when `command -v nebu` fails (Linux and macOS, x64 and arm64):
 
 ```
 curl -fsSL https://raw.githubusercontent.com/NebuSec/nebu-skill/main/install.sh | sh

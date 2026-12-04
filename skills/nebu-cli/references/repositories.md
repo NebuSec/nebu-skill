@@ -16,4 +16,15 @@ nebu repos add --path . --wait                                 # upload a local 
   Add a duplicate (`--allow-duplicate`) only when the user asks.
 - Exit 8 here is a GitHub or GitLab connection to make or fix in the web app (exit 8 in [SKILL.md](../SKILL.md)); do not poll or retry.
 
+## Watch more branches
+
+```
+nebu repos update <repo> --monitor-branch 'release/*' --monitor-branch 're:hotfix/.+'   # replaces the list
+nebu repos update <repo> --clear-monitor-branches
+```
+
+Besides its tracked branch, a repository can watch branches by pattern (a glob, or `re:` and a regular expression matching the whole name): a push to one starts a diff scan of that push.
+Only a repository manager may change them, and only where the provider reports pushes; a refusal says which.
+`nebu repos get <repo>` shows them as `monitored_branches`.
+
 Next: scan it ([scans.md](scans.md)).

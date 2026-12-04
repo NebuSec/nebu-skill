@@ -9,6 +9,8 @@ nebu findings list --severity critical,high --status triage
 
 With no scope, `findings list` shows code and cloud findings together in the platform's order (pinned, then newest; `--sort severity` ranks by severity, with no scope only: a scoped list refuses it with exit 2).
 Filter rather than read everything; `nebu findings list --help` has the filters, `--limit N` (default 50) and `--all`.
+`--branch <name>` keeps the code findings seen on that branch (a finding's `branches` in `--json`), with or without a scope.
+A scan records its branch when it reviews a watched branch's push, a pull request, the tracked branch's latest commit, or a branch named with `--ref` (or as a `--diff`'s head) that has not moved since it was read; a scan of another SHA or a tag records none.
 
 Two kinds of finding id:
 
