@@ -19,6 +19,14 @@ Find **NebuSec CLI** by **NebuSec** in the official Codex plugin directory.
 - **Desktop app** — Open **Plugins → Public**, search for **NebuSec CLI**, and select **Install**.
 - **Codex CLI** — Enter `/plugins` in Codex, search for **NebuSec CLI**, and select **Install**.
 
+If **NebuSec CLI** doesn’t appear in the directory, you can use the Codex CLI to install it from NebuSec’s own marketplace.
+Run these commands in your terminal only if you haven’t already installed the plugin.
+
+```sh
+codex plugin marketplace add NebuSec/nebu-plugin --ref main
+codex plugin add nebu-cli@nebusec
+```
+
 #### Connect Claude
 
 NebuSec CLI isn’t listed in Claude Code’s official marketplace yet.
